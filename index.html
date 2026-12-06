@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sahand Hajiseyedi // root access</title>
-<meta name="description" content="Sahand Hajiseyedi — Cybersecurity &amp; Digital Forensics. Incoming SFU Master of Cybersecurity.">
+<meta name="description" content="Sahand Hajiseyedi — Master of Cybersecurity student at SFU. Network security, digital forensics and AI-agent traffic research. Seeking a May 2027 co-op.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -88,19 +88,18 @@
     backdrop-filter: blur(10px);
     border-bottom:1px solid var(--line);
   }
-  nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 28px; max-width:1040px; margin:0 auto; }
-  .logo{ font-family:var(--mono); font-weight:700; font-size:15px; letter-spacing:.02em; }
+  nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 28px; max-width:1040px; margin:0 auto; gap:16px; }
+  .logo{ font-family:var(--mono); font-weight:700; font-size:15px; letter-spacing:.02em; white-space:nowrap; }
   .logo span{ color: var(--green); }
-  .navlinks{ display:flex; gap:28px; font-family:var(--mono); font-size:13px; color:var(--text-dim); }
+  .navlinks{ display:none; gap:20px; font-family:var(--mono); font-size:12.5px; color:var(--text-dim); }
   .navlinks a{ position:relative; transition:color .2s; }
   .navlinks a:hover{ color: var(--green); }
   .navlinks a::before{ content:"./"; color: var(--green-dim); }
-  .navlinks{ display:none; }
-  @media(min-width:760px){ .navlinks{ display:flex; } }
+  @media(min-width:940px){ .navlinks{ display:flex; } }
   .status-pill{
     font-family:var(--mono); font-size:11px; color:var(--green);
     border:1px solid var(--green-dim); padding:6px 12px; display:flex; align-items:center; gap:8px;
-    letter-spacing:.04em;
+    letter-spacing:.04em; white-space:nowrap;
   }
   .dot{ width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green); animation: blink 1.6s ease-in-out infinite; }
 
@@ -110,6 +109,8 @@
   .sec-head::before{ content:"$ "; color:var(--text-dim); }
   h2.title{ font-family:var(--mono); font-size:clamp(24px,3.4vw,34px); font-weight:700; margin-bottom:36px; color:var(--text); }
   h2.title .n{ color:var(--text-dim); font-weight:500; margin-right:10px; }
+  h3.sub{ font-family:var(--mono); font-size:14px; color:var(--green); margin:40px 0 16px; font-weight:600; letter-spacing:.04em; }
+  h3.sub::before{ content:"## "; color:var(--text-dim); }
 
   .panel{
     background: linear-gradient(180deg, var(--panel), var(--panel-2));
@@ -133,8 +134,8 @@
     font-size:clamp(34px,6.4vw,64px); line-height:1.08; margin-bottom:22px;
     text-shadow: 0 0 24px rgba(57,255,136,0.10);
   }
-  h1 .glitch{ position:relative; color:var(--green); }
-  .lede{ font-family:var(--sans); font-size:17px; color:var(--text-dim); max-width:600px; margin-bottom:36px; }
+  h1 .glitch{ position:relative; color:var(--green); font-size:.62em; }
+  .lede{ font-family:var(--sans); font-size:17px; color:var(--text-dim); max-width:640px; margin-bottom:36px; }
   .lede b{ color:var(--text); font-weight:600; }
   .cta-row{ display:flex; flex-wrap:wrap; gap:14px; margin-bottom:56px; }
   .btn{
@@ -151,68 +152,91 @@
   .hero-stats div{ background:var(--panel); padding:18px 20px; }
   .hero-stats .num{ font-family:var(--mono); font-size:22px; font-weight:700; color:var(--green); }
   .hero-stats .lab{ font-family:var(--mono); font-size:11px; color:var(--text-dim); margin-top:4px; }
+  @media(max-width:560px){
+    .hero-stats div{ padding:14px 12px; min-width:0; }
+    .hero-stats .num{ font-size:18px; }
+    .hero-stats .lab{ font-size:10px; }
+  }
 
   /* ---------- ABOUT ---------- */
   .about-grid{ display:grid; grid-template-columns:1.4fr 1fr; gap:24px; }
   @media(max-width:760px){ .about-grid{ grid-template-columns:1fr; } }
-  .about-body{ padding:24px; font-family:var(--sans); color:var(--text-dim); font-size:15.5px; }
+  .about-body{ font-family:var(--sans); color:var(--text-dim); font-size:15.5px; }
   .about-body p{ margin-bottom:16px; }
+  .about-body p:last-child{ margin-bottom:0; }
   .about-body b{ color:var(--text); font-weight:600; }
-  .about-body .prompt{ color:var(--green); font-family:var(--mono); font-size:13px; margin-bottom:14px; }
-  .side-log{ padding:20px; font-family:var(--mono); font-size:12.5px; color:var(--text-dim); }
+  .side-log{ font-family:var(--mono); font-size:12.5px; color:var(--text-dim); }
   .side-log .row{ display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--line); gap:12px; }
   .side-log .row:last-child{ border-bottom:none; }
   .side-log .row span:last-child{ color:var(--text); text-align:right; }
-  .side-log .row span.load{ color:var(--text-dim); }
-  .side-log .row span.load::after{ content:""; display:inline-block; width:6px; }
 
   /* ---------- SKILLS ---------- */
   .skills-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
   .skill-card{ padding:20px; }
   .skill-card .tag{ font-family:var(--mono); font-size:11px; color:var(--green-dim); margin-bottom:10px; }
-  .skill-card h3{ font-family:var(--mono); font-size:15px; margin-bottom:8px; color:var(--text); }
-  .skill-card p{ font-size:13.5px; color:var(--text-dim); }
+  .skill-card h3{ font-family:var(--mono); font-size:15px; margin-bottom:14px; color:var(--text); }
   .skill-card:hover{ border-color:var(--green-dim); }
 
   /* ---------- EXPERIENCE ---------- */
-  .log-entry{ display:grid; grid-template-columns:110px 1fr; gap:20px; padding:22px 0; border-bottom:1px solid var(--line); }
+  .log-entry{ display:grid; grid-template-columns:130px 1fr; gap:20px; padding:22px 0; border-bottom:1px solid var(--line); }
   .log-entry:last-child{ border-bottom:none; }
   .log-tag{ font-family:var(--mono); font-size:11px; color:var(--green); border:1px solid var(--green-dim); border-radius:3px; padding:4px 8px; height:fit-content; text-align:center; }
+  .log-date{ font-family:var(--mono); font-size:11px; color:var(--text-dim); text-align:center; margin-top:8px; }
   .log-entry h3{ font-family:var(--mono); font-size:16px; color:var(--text); margin-bottom:2px; }
   .log-entry .org{ font-family:var(--mono); font-size:12.5px; color:var(--text-dim); margin-bottom:10px; }
-  .log-entry p{ font-size:14.5px; color:var(--text-dim); max-width:600px; }
-  @media(max-width:560px){ .log-entry{ grid-template-columns:1fr; } }
+  .log-entry p{ font-size:14.5px; color:var(--text-dim); max-width:640px; }
+  .log-entry ul{ list-style:none; max-width:640px; }
+  .log-entry li{ font-size:14.5px; color:var(--text-dim); padding-left:18px; position:relative; margin-bottom:6px; }
+  .log-entry li::before{ content:">"; position:absolute; left:0; color:var(--green-dim); font-family:var(--mono); }
+  @media(max-width:560px){
+    .log-entry{ grid-template-columns:1fr; gap:10px; }
+    .log-meta{ display:flex; gap:12px; align-items:center; }
+    .log-date{ margin-top:0; }
+  }
 
-  /* ---------- PROJECTS ---------- */
+  /* ---------- PROJECTS / RESEARCH ---------- */
   .proj-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
-  .proj-card{ padding:22px; display:flex; flex-direction:column; gap:12px; }
-  .proj-card .file{ font-family:var(--mono); font-size:12px; color:var(--green); }
+  .proj-card{ padding:22px; display:flex; flex-direction:column; gap:12px; transition:.2s; }
+  .proj-card .file{ font-family:var(--mono); font-size:12px; color:var(--green); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .proj-card .file .when{ color:var(--text-dim); }
   .proj-card h3{ font-family:var(--mono); font-size:16px; color:var(--text); }
+  .proj-card .org{ font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-top:-6px; }
   .proj-card p{ font-size:13.5px; color:var(--text-dim); flex-grow:1; }
+  .proj-card p b{ color:var(--text); font-weight:600; }
   .chips{ display:flex; flex-wrap:wrap; gap:8px; }
   .chip{ font-family:var(--mono); font-size:10.5px; color:var(--text-dim); border:1px solid var(--line); padding:4px 9px; border-radius:20px; }
-  .proj-card:hover{ border-color:var(--green-dim); transform:translateY(-2px); transition:.2s; }
+  .proj-card:hover{ border-color:var(--green-dim); transform:translateY(-2px); }
+  .proj-card.highlight{ border-color:var(--green-dim); }
+
+  .lab-list{ padding:6px 26px; }
+  .lab-row{ display:grid; grid-template-columns:220px 1fr; gap:20px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .lab-row:last-child{ border-bottom:none; }
+  .lab-row h4{ font-family:var(--mono); font-size:13.5px; color:var(--text); font-weight:600; }
+  .lab-row p{ font-size:14px; color:var(--text-dim); }
+  @media(max-width:620px){ .lab-row{ grid-template-columns:1fr; gap:4px; } }
 
   /* ---------- CERTIFICATIONS ---------- */
   .cert-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
   .cert-card{ padding:20px; display:flex; align-items:flex-start; gap:14px; }
   .cert-icon{ font-family:var(--mono); font-size:11px; color:#04120a; background:var(--green); border-radius:4px; width:34px; height:34px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-weight:800; }
+  .cert-icon.alt{ background:transparent; color:var(--green); border:1px solid var(--green-dim); }
   .cert-card h3{ font-family:var(--mono); font-size:14.5px; color:var(--text); margin-bottom:4px; }
   .cert-card p{ font-size:12.5px; color:var(--text-dim); }
+  .cert-card .valid{ font-family:var(--mono); font-size:11px; color:var(--green-dim); margin-top:6px; }
   .cert-card:hover{ border-color:var(--green-dim); }
 
   /* ---------- EDUCATION ---------- */
   .edu-item{ display:flex; gap:20px; padding:20px 0; border-bottom:1px solid var(--line); align-items:flex-start; }
   .edu-item:last-child{ border-bottom:none; }
-  .edu-badge{ font-family:var(--mono); font-size:10px; color:#04120a; background:var(--green); padding:5px 9px; border-radius:3px; height:fit-content; font-weight:700; white-space:nowrap; }
+  .edu-badge{ font-family:var(--mono); font-size:10px; color:#04120a; background:var(--green); padding:5px 9px; border-radius:3px; height:fit-content; font-weight:700; white-space:nowrap; min-width:78px; text-align:center; }
   .edu-item h3{ font-family:var(--mono); font-size:15px; color:var(--text); }
-  .edu-item .org{ font-family:var(--mono); font-size:12px; color:var(--text-dim); margin:2px 0 8px; }
-  .edu-item p{ font-size:14px; color:var(--text-dim); }
+  .edu-item .org{ font-family:var(--mono); font-size:12px; color:var(--text-dim); margin:2px 0 0; }
+  .edu-item p{ font-size:14px; color:var(--text-dim); margin-top:8px; }
 
   /* ---------- CONTACT ---------- */
   #contact .panel{ padding:40px; text-align:center; }
-  #contact h2.title{ margin-bottom:14px; }
-  #contact p{ color:var(--text-dim); max-width:480px; margin:0 auto 32px; }
+  #contact h2.title{ margin-bottom:14px; display:flex; justify-content:center; }
+  #contact p{ color:var(--text-dim); max-width:520px; margin:0 auto 32px; }
   .contact-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:14px; }
 
   footer{ padding:30px 0 60px; text-align:center; font-family:var(--mono); font-size:12px; color:var(--text-dim); }
@@ -237,14 +261,15 @@
     <div class="logo">sahand<span>@</span>security<span>:~$</span></div>
     <div class="navlinks">
       <a href="#about">about</a>
+      <a href="#experience">experience</a>
+      <a href="#research">research</a>
+      <a href="#projects">projects</a>
       <a href="#skills">skills</a>
       <a href="#certifications">certs</a>
-      <a href="#experience">experience</a>
-      <a href="#projects">projects</a>
       <a href="#education">education</a>
       <a href="#contact">contact</a>
     </div>
-    <div class="status-pill"><span class="dot"></span> AVAILABLE</div>
+    <div class="status-pill"><span class="dot"></span> MAY 2027 CO-OP</div>
   </nav>
 </header>
 
@@ -252,17 +277,17 @@
 
   <section id="hero">
     <div class="eyebrow"><span class="caret">&gt;</span> whoami --verbose</div>
-    <h1>Sahand Hajiseyedi<br><span class="glitch" data-text="// cybersecurity &amp; digital forensics">// cybersecurity &amp; digital forensics</span></h1>
-    <p class="lede">I investigate, defend, and harden systems — from <b>digital forensics &amp; incident response</b> to <b>network security</b>, threat analysis, and hardware exploitation. <b>Security+</b> certified, incoming <b>SFU Master of Cybersecurity</b> student, Metro Vancouver based.</p>
+    <h1>Sahand Hajiseyedi<br><span class="glitch">// cybersecurity &amp; digital forensics</span></h1>
+    <p class="lede"><b>Master of Cybersecurity</b> student at <b>Simon Fraser University</b> with a BCIT B.Tech in Cybersecurity &amp; Digital Forensics. Hands-on experience supporting business networks, configuring <b>VPNs and firewalls</b>, and processing digital evidence during an <b>RCMP co-op</b>. Currently researching AI-agent traffic and indicators of data exfiltration. Seeking a <b>May 2027 co-op</b>.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#projects">View work →</a>
+      <a class="btn btn-primary" href="#experience">View experience →</a>
       <a class="btn btn-ghost" href="resume.pdf">↓ download resume</a>
       <a class="btn btn-ghost" href="mailto:sahand2k24@gmail.com">get in touch</a>
     </div>
     <div class="hero-stats">
       <div><div class="num">6</div><div class="lab">certifications</div></div>
-      <div><div class="num">3+</div><div class="lab">years hands-on security</div></div>
-      <div><div class="num">MSc</div><div class="lab">incoming — SFU cyber</div></div>
+      <div><div class="num">Top 3</div><div class="lab">CyberSci 2026 — Vancouver regional</div></div>
+      <div><div class="num">MCyb</div><div class="lab">SFU — in progress</div></div>
     </div>
   </section>
 
@@ -273,115 +298,180 @@
       <div class="panel about-body">
         <div class="panel-bar"><span class="b b1"></span><span class="b b2"></span><span class="b b3"></span><span class="path">about.txt</span></div>
         <div style="padding:24px;">
-          <p>I'm a <b>BCIT Bachelor of Technology graduate</b> in Cybersecurity &amp; Digital Forensics, soon beginning the <b>Master of Cybersecurity at SFU</b> (Fall 2026). My focus is the full defensive picture — forensic investigation and evidence handling, network hardening, and threat analysis.</p>
-          <p>My background spans a <b>digital forensics co-op with the RCMP</b>, network and firewall administration at Solimedia Technology, and end-user IT support at Vancouver Community College — paired with a personal security lab where I dig into hardware exploitation and malware analysis.</p>
-          <p>Roots trace back further than the certifications: a lifelong pull toward reverse engineering software and understanding how systems actually work, sharpened into a professional discipline. Based in Metro Vancouver, open to roles in cybersecurity, forensics, and security operations.</p>
+          <p>I'm a <b>Master of Cybersecurity student at Simon Fraser University</b>, seeking a <b>May 2027 co-op</b> in cybersecurity, network security or secure IT infrastructure.</p>
+          <p>I hold a <b>BCIT Bachelor of Technology in Cybersecurity &amp; Digital Forensics</b>. My hands-on experience includes supporting business networks, configuring VPNs and firewalls as a Technical Engineer at Solimedia Technology, and processing digital evidence during my <b>co-op with the RCMP</b>.</p>
+          <p>My current graduate research focuses on <b>AI-agent traffic and indicators of data exfiltration</b>. I'm motivated to apply this foundation to the security and reliability of essential services.</p>
         </div>
       </div>
       <div class="panel side-log">
         <div class="panel-bar"><span class="b b1"></span><span class="b b2"></span><span class="b b3"></span><span class="path">sys_info</span></div>
         <div style="padding:16px 20px;">
-          <div class="row"><span>location</span><span>Metro Vancouver, BC</span></div>
-          <div class="row"><span>focus</span><span>DFIR / network sec</span></div>
-          <div class="row"><span>education</span><span>MSc Cybersecurity (SFU)</span></div>
+          <div class="row"><span>location</span><span>Coquitlam, BC</span></div>
+          <div class="row"><span>program</span><span>Master of Cybersecurity, SFU</span></div>
           <div class="row"><span>prior degree</span><span>B.Tech, BCIT</span></div>
-          <div class="row"><span>status</span><span style="color:var(--green)">available</span></div>
+          <div class="row"><span>research</span><span>MCP traffic / exfiltration</span></div>
+          <div class="row"><span>seeking</span><span style="color:var(--green)">May 2027 co-op</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="skills">
-    <div class="sec-head">ls ./skills</div>
-    <h2 class="title"><span class="n">02</span>technical toolkit</h2>
-    <div class="skills-grid">
-      <div class="panel skill-card"><div class="tag">[ 0x01 ]</div><h3>Digital Forensics &amp; IR</h3><p>Device imaging, evidence acquisition &amp; handling, chain of custody, forensic investigation workflows.</p></div>
-      <div class="panel skill-card"><div class="tag">[ 0x02 ]</div><h3>Network &amp; Firewall Security</h3><p>Firewall administration, network hardening, segmentation, and securing infrastructure against intrusion.</p></div>
-      <div class="panel skill-card"><div class="tag">[ 0x03 ]</div><h3>Threat &amp; Malware Analysis</h3><p>Static and dynamic binary analysis, reverse-engineering fundamentals, indicators of compromise.</p></div>
-      <div class="panel skill-card"><div class="tag">[ 0x04 ]</div><h3>Hardware Exploitation</h3><p>RFID emulation, BadUSB / Rubber Ducky payload scripting, physical-layer security testing.</p></div>
-      <div class="panel skill-card"><div class="tag">[ 0x05 ]</div><h3>Systems &amp; IT Support</h3><p>Endpoint troubleshooting, system administration, user support across mixed environments.</p></div>
-      <div class="panel skill-card"><div class="tag">[ 0x06 ]</div><h3>Scripting &amp; Tooling</h3><p>Automation for security tasks, payload development, and forensic analysis workflows.</p></div>
-    </div>
-  </section>
-
-  <section id="certifications">
-    <div class="sec-head">ls -la ./certifications</div>
-    <h2 class="title"><span class="n">03</span>certifications</h2>
-    <div class="cert-grid">
-      <div class="panel cert-card"><div class="cert-icon">S+</div><div><h3>CompTIA Security+</h3><p>Core security principles, risk management, threats &amp; vulnerabilities.</p></div></div>
-      <div class="panel cert-card"><div class="cert-icon">A+</div><div><h3>CompTIA A+</h3><p>Hardware, OS, networking &amp; troubleshooting fundamentals.</p></div></div>
-      <div class="panel cert-card"><div class="cert-icon">MT</div><div><h3>MTCNA</h3><p>MikroTik Certified Network Associate — routing &amp; network administration.</p></div></div>
-      <div class="panel cert-card"><div class="cert-icon">MC</div><div><h3>MCFE</h3><p>Magnet Certified Forensic Examiner — digital forensic examination.</p></div></div>
-      <div class="panel cert-card"><div class="cert-icon">CC</div><div><h3>CCO</h3><p>Cellebrite Certified Operator — mobile device forensic extraction.</p></div></div>
-      <div class="panel cert-card"><div class="cert-icon">CP</div><div><h3>CCPA</h3><p>Cellebrite Certified Physical Analyst — advanced mobile forensic analysis.</p></div></div>
-    </div>
-  </section>
-
   <section id="experience">
     <div class="sec-head">tail -f experience.log</div>
-    <h2 class="title"><span class="n">04</span>where I've worked</h2>
+    <h2 class="title"><span class="n">02</span>where I've worked</h2>
     <div class="panel" style="padding:0 26px;">
       <div class="log-entry">
-        <div class="log-tag">CO-OP</div>
-        <div><h3>Digital Forensics Analyst</h3><div class="org">Royal Canadian Mounted Police (RCMP)</div><p>Performed digital forensics and device imaging in support of investigations — acquiring, preserving, and analyzing digital evidence under proper handling procedures.</p></div>
+        <div class="log-meta"><div class="log-tag">PROFESSIONAL</div><div class="log-date">Oct 2025 – Mar 2026</div></div>
+        <div>
+          <h3>Technical Engineer</h3>
+          <div class="org">Solimedia Technology · Vancouver, BC</div>
+          <ul>
+            <li>Configured and upgraded MikroTik routers and switches for business clients; deployed L2TP/IPsec and WireGuard VPNs.</li>
+            <li>Maintained firewall rules and troubleshot connectivity, IP phones and network hardware; explained issues to customers.</li>
+            <li>Performed daily backups of company WordPress sites and databases.</li>
+          </ul>
+        </div>
       </div>
       <div class="log-entry">
-        <div class="log-tag">PROFESSIONAL</div>
-        <div><h3>Network &amp; Firewall Administration</h3><div class="org">Solimedia Technology</div><p>Configured and administered network infrastructure and firewalls, supporting secure and reliable connectivity.</p></div>
+        <div class="log-meta"><div class="log-tag">CO-OP</div><div class="log-date">Dec 2024 – Feb 2025</div></div>
+        <div>
+          <h3>Digital Forensic Technician</h3>
+          <div class="org">Royal Canadian Mounted Police (RCMP) · Surrey, BC</div>
+          <ul>
+            <li>Imaged mobile phones and storage devices with Magnet AXIOM and Cellebrite while following chain-of-custody procedures.</li>
+            <li>Logged exhibits at intake; supported controlled device wiping/cloning and prepared case and workflow documentation for team review.</li>
+          </ul>
+        </div>
       </div>
       <div class="log-entry">
-        <div class="log-tag">PROFESSIONAL</div>
-        <div><h3>IT Support</h3><div class="org">Vancouver Community College</div><p>Provided technical support and troubleshooting for end users, hardware, and software across the institution.</p></div>
+        <div class="log-meta"><div class="log-tag">PART-TIME</div><div class="log-date">Mar 2020 – Mar 2026</div></div>
+        <div>
+          <h3>Front-End Assistant / Tire Installer</h3>
+          <div class="org">Costco Wholesale · Burnaby, BC</div>
+          <ul>
+            <li>Supported members in a busy service environment, resolved concerns and collaborated across front-end and tire-centre teams while studying full-time.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="sec-head">./research --current</div>
+    <h2 class="title"><span class="n">03</span>research &amp; competition</h2>
+    <div class="proj-grid">
+      <div class="panel proj-card highlight">
+        <div class="file"><span>[ mcp_exfil_detection ]</span><span class="when">Oct 2026 – present</span></div>
+        <h3>MCP Traffic Baselining &amp; Exfiltration Detection</h3>
+        <div class="org">SFU mentored team research</div>
+        <p>Collaborating on a four-person team to characterize normal <b>Model Context Protocol (MCP)</b> server and AI-agent activity, then comparing normal and simulated malicious traffic to investigate potential indicators of data exfiltration.</p>
+        <div class="chips"><span class="chip">AI Security</span><span class="chip">MCP</span><span class="chip">Traffic Analysis</span><span class="chip">Exfiltration</span></div>
+      </div>
+      <div class="panel proj-card highlight">
+        <div class="file"><span>[ cybersci_2026 ]</span><span class="when">Nov 2026</span></div>
+        <h3>CyberSci 2026 — Vancouver Regional CTF</h3>
+        <div class="org">SFU Cybernauts · 3rd place of 17 teams</div>
+        <p>Worked with an SFU team to solve time-limited cybersecurity challenges, placing <b>3rd out of 17 teams</b>. The result was covered by SFU news.</p>
+        <div class="chips"><span class="chip">CTF</span><span class="chip">Teamwork</span><span class="chip">3rd / 17</span></div>
       </div>
     </div>
   </section>
 
   <section id="projects">
     <div class="sec-head">ls -la ./projects</div>
-    <h2 class="title"><span class="n">05</span>lab &amp; research work</h2>
+    <h2 class="title"><span class="n">04</span>academic &amp; security projects</h2>
     <div class="proj-grid">
       <div class="panel proj-card">
-        <div class="file">[ malware_analysis ]</div>
-        <h3>Malware Binary Analysis</h3>
-        <p>Static and dynamic analysis of malicious binaries to understand behavior and extract indicators of compromise.</p>
-        <div class="chips"><span class="chip">Reverse Engineering</span><span class="chip">IOCs</span><span class="chip">Research</span></div>
+        <div class="file"><span>[ hybrid_cloud_ad ]</span><span class="when">BCIT</span></div>
+        <h3>Hybrid Cloud Security &amp; Multi-Domain Directory</h3>
+        <p>Built an Azure and Active Directory environment; configured Group Policy security baselines, access permissions and endpoint log review.</p>
+        <div class="chips"><span class="chip">Microsoft Azure</span><span class="chip">Active Directory</span><span class="chip">Group Policy</span></div>
       </div>
       <div class="panel proj-card">
-        <div class="file">[ promptguard ]</div>
-        <h3>PromptGuard</h3>
-        <p>LLM prompt-injection testing framework: an attack payload library grounded in OWASP LLM01, a model-agnostic test harness with adapter pattern, and pluggable defense modules.</p>
-        <div class="chips"><span class="chip">LLM Security</span><span class="chip">OWASP</span><span class="chip">Python</span></div>
+        <div class="file"><span>[ malware_analysis ]</span><span class="when">Sep 2023 – Apr 2024</span></div>
+        <h3>Malware Analysis &amp; Reverse Engineering</h3>
+        <p>Analyzed malicious binaries in isolated labs using Python and monitoring tools; documented behaviour and potential mitigations.</p>
+        <div class="chips"><span class="chip">Reverse Engineering</span><span class="chip">Python</span><span class="chip">Isolated Lab</span></div>
       </div>
       <div class="panel proj-card">
-        <div class="file">[ rfid_emulation ]</div>
-        <h3>RFID Emulation Lab</h3>
-        <p>Explored RFID/NFC security through emulation and cloning using Proxmark3, demonstrating physical-access attack vectors and their defenses. Selected for presentation at <b style="color:var(--text)">BCIT Research Day</b>.</p>
-        <div class="chips"><span class="chip">Flipper Zero</span><span class="chip">RFID/NFC</span><span class="chip">Physical Security</span></div>
+        <div class="file"><span>[ rfid_nfc_research ]</span><span class="when">Sep 2024 – Apr 2025</span></div>
+        <h3>RFID/NFC Key Fob Security Research</h3>
+        <p>Investigated HID proximity key-fob weaknesses using test devices and presented vulnerabilities and mitigations at <b>BCIT Research Day</b>.</p>
+        <div class="chips"><span class="chip">RFID/NFC</span><span class="chip">Physical Security</span><span class="chip">BCIT Research Day</span></div>
       </div>
       <div class="panel proj-card">
-        <div class="file">[ badusb_payloads ]</div>
-        <h3>BadUSB / Rubber Ducky Scripting</h3>
-        <p>Developed keystroke-injection payloads to study HID-based attack techniques and the endpoint controls that mitigate them.</p>
-        <div class="chips"><span class="chip">HID Attacks</span><span class="chip">Payload Dev</span><span class="chip">Endpoint Security</span></div>
+        <div class="file"><span>[ winserver_ad ]</span><span class="when">VCC · Jan – Apr 2023</span></div>
+        <h3>Windows Server &amp; Active Directory Administration</h3>
+        <p>Deployed Windows Server with DNS, DHCP and Group Policy for 50+ simulated accounts; automated user provisioning with PowerShell.</p>
+        <div class="chips"><span class="chip">Windows Server</span><span class="chip">DNS / DHCP</span><span class="chip">PowerShell</span></div>
       </div>
+    </div>
+
+    <h3 class="sub">hands-on security labs — SFU</h3>
+    <div class="panel lab-list">
+      <div class="lab-row"><h4>Security monitoring &amp; assessment</h4><p>Network traffic analysis with Wireshark; reconnaissance, Nmap and Nessus vulnerability scanning.</p></div>
+      <div class="lab-row"><h4>Attack-and-defence exercises</h4><p>Controlled Metasploit, web application and phishing simulations to understand weaknesses and safeguards.</p></div>
+      <div class="lab-row"><h4>AI security</h4><p>Tested prompt injection and RAG poisoning in lab LLM applications; explored filtering and anomaly-detection defences.</p></div>
+      <div class="lab-row"><h4>Cloud &amp; automation</h4><p>AWS EC2, S3, IAM and Lambda security configuration; Terraform infrastructure provisioning.</p></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head">ls ./skills</div>
+    <h2 class="title"><span class="n">05</span>technical toolkit</h2>
+    <div class="skills-grid">
+      <div class="panel skill-card">
+        <div class="tag">[ 0x01 ]</div><h3>Security &amp; Analysis</h3>
+        <div class="chips"><span class="chip">Wireshark</span><span class="chip">Burp Suite</span><span class="chip">Splunk (academic)</span><span class="chip">Nessus</span><span class="chip">Nmap</span><span class="chip">Metasploit (lab)</span><span class="chip">Magnet AXIOM</span><span class="chip">Cellebrite</span><span class="chip">FTK Imager</span></div>
+      </div>
+      <div class="panel skill-card">
+        <div class="tag">[ 0x02 ]</div><h3>Networks &amp; Infrastructure</h3>
+        <div class="chips"><span class="chip">TCP/IP</span><span class="chip">DNS</span><span class="chip">DHCP</span><span class="chip">VLANs</span><span class="chip">MikroTik</span><span class="chip">L2TP/IPsec</span><span class="chip">WireGuard</span><span class="chip">pfSense</span><span class="chip">Windows Server</span><span class="chip">VMware vSphere</span></div>
+      </div>
+      <div class="panel skill-card">
+        <div class="tag">[ 0x03 ]</div><h3>Cloud &amp; Identity</h3>
+        <div class="chips"><span class="chip">Microsoft Azure</span><span class="chip">Microsoft 365</span><span class="chip">Active Directory</span><span class="chip">Group Policy</span><span class="chip">AWS (EC2, S3, IAM, Lambda)</span><span class="chip">Terraform</span></div>
+      </div>
+      <div class="panel skill-card">
+        <div class="tag">[ 0x04 ]</div><h3>Programming &amp; Systems</h3>
+        <div class="chips"><span class="chip">Python</span><span class="chip">PowerShell</span><span class="chip">Bash</span><span class="chip">C++</span><span class="chip">C#</span><span class="chip">Java</span><span class="chip">Windows</span><span class="chip">Linux</span><span class="chip">macOS</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="sec-head">ls -la ./certifications</div>
+    <h2 class="title"><span class="n">06</span>certifications &amp; training</h2>
+    <div class="cert-grid">
+      <div class="panel cert-card"><div class="cert-icon">S+</div><div><h3>CompTIA Security+</h3><p>Core security principles, risk management, threats &amp; vulnerabilities.</p><div class="valid">valid until 2029</div></div></div>
+      <div class="panel cert-card"><div class="cert-icon">A+</div><div><h3>CompTIA A+</h3><p>Hardware, OS, networking &amp; troubleshooting fundamentals.</p><div class="valid">valid until 2029</div></div></div>
+      <div class="panel cert-card"><div class="cert-icon">MT</div><div><h3>MTCNA</h3><p>MikroTik Certified Network Associate — routing &amp; network administration.</p><div class="valid">valid until 2028</div></div></div>
+      <div class="panel cert-card"><div class="cert-icon">MC</div><div><h3>MCFE</h3><p>Magnet Certified Forensics Examiner — digital forensic examination.</p></div></div>
+      <div class="panel cert-card"><div class="cert-icon">CC</div><div><h3>CCO</h3><p>Cellebrite Certified Operator — mobile device forensic extraction.</p></div></div>
+      <div class="panel cert-card"><div class="cert-icon">CP</div><div><h3>CCPA</h3><p>Cellebrite Certified Physical Analyst — advanced mobile forensic analysis.</p></div></div>
+    </div>
+    <h3 class="sub">additional training</h3>
+    <div class="cert-grid">
+      <div class="panel cert-card"><div class="cert-icon alt">CI</div><div><h3>Cisco Networking Essentials</h3><p>Networking fundamentals training.</p></div></div>
+      <div class="panel cert-card"><div class="cert-icon alt">50</div><div><h3>Harvard CS50</h3><p>Introduction to computer science.</p></div></div>
     </div>
   </section>
 
   <section id="education">
     <div class="sec-head">cat education.yaml</div>
-    <h2 class="title"><span class="n">06</span>academic background</h2>
+    <h2 class="title"><span class="n">07</span>academic background</h2>
     <div class="panel" style="padding:0 26px;">
       <div class="edu-item">
-        <div class="edu-badge">INCOMING</div>
-        <div><h3>Master of Cybersecurity</h3><div class="org">Simon Fraser University — Fall 2026</div><p>Accepted — advancing into graduate-level cybersecurity study at the Burnaby campus.</p></div>
+        <div class="edu-badge">CURRENT</div>
+        <div><h3>Master of Cybersecurity</h3><div class="org">Simon Fraser University · Sep 2026 – present</div></div>
       </div>
       <div class="edu-item">
-        <div class="edu-badge">GRADUATE</div>
-        <div><h3>B.Tech — Computer Science, Cybersecurity</h3><div class="org">British Columbia Institute of Technology (BCIT)</div><p>Applied, hands-on degree covering forensics, network security, and threat analysis.</p></div>
+        <div class="edu-badge">B.TECH</div>
+        <div><h3>B.Tech., Cybersecurity &amp; Digital Forensics</h3><div class="org">British Columbia Institute of Technology (BCIT) · Sep 2023 – Apr 2025</div></div>
       </div>
       <div class="edu-item">
         <div class="edu-badge">DIPLOMA</div>
-        <div><h3>Diploma, Computer Systems Technology</h3><div class="org">Vancouver Community College (VCC)</div><p>Foundational systems and networking coursework.</p></div>
+        <div><h3>Diploma, Computer Systems Technology</h3><div class="org">Vancouver Community College (VCC) · May 2021 – May 2023</div></div>
       </div>
     </div>
   </section>
@@ -389,12 +479,13 @@
   <section id="contact">
     <div class="sec-head">./connect --secure</div>
     <div class="panel">
-      <h2 class="title" style="justify-content:center; display:flex;"><span class="n">07</span>let's connect</h2>
-      <p>Open to cybersecurity, forensics, and security operations opportunities. Reach out — I'd love to talk.</p>
+      <h2 class="title"><span class="n">08</span>let's connect</h2>
+      <p>Seeking a May 2027 co-op in cybersecurity, network security or secure IT infrastructure. Reach out — I'd love to talk.</p>
       <div class="contact-links">
         <a class="btn btn-primary" href="mailto:sahand2k24@gmail.com">✉ email me</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/sahandseyedi/" target="_blank" rel="noopener">in — linkedin</a>
         <a class="btn btn-ghost" href="https://github.com/LordSahandii" target="_blank" rel="noopener">⌥ github</a>
+        <a class="btn btn-ghost" href="resume.pdf">↓ resume</a>
       </div>
     </div>
   </section>
@@ -445,10 +536,10 @@
   const script = [
     {t:"initializing secure shell...", cls:"dim", d:14},
     {t:"loading operator profile: sahand_hajiseyedi", cls:"dim", d:14},
-    {t:"certifications detected: security+, a+, mtcnak, mcfe, cco, ccpa", cls:"dim", d:10},
+    {t:"certifications detected: security+, a+, mtcna, mcfe, cco, ccpa", cls:"dim", d:10},
     {t:"scanning access level...", cls:"dim", d:14},
-    {t:"access level: MSc CANDIDATE — SFU CYBERSECURITY", cls:"warn", d:10},
-    {t:"establishing neural link...", cls:"dim", d:14},
+    {t:"access level: MASTER OF CYBERSECURITY — SFU", cls:"warn", d:10},
+    {t:"status: seeking may 2027 co-op", cls:"dim", d:14},
     {t:"connection secure. handshake ok.", cls:"ok", d:10},
     {t:"> ACCESS GRANTED", cls:"ok", d:20},
   ];
